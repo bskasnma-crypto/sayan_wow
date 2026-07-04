@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>AXIOM — We build intelligence that builds.</title>
+  <meta name="description" content="AXIOM is an AI systems studio. We design, train and ship autonomous AI systems for companies rebuilding their industries around them." />
+  <meta name="theme-color" content="#0a0906" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/",
+      "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js",
+      "gsap/ScrollTrigger": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/ScrollTrigger.js",
+      "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.mjs"
+    }
+  }
+  </script>
+</head>
+<body class="is-loading">
+
+  <!-- ============ PRELOADER ============ -->
+  <div class="preloader" aria-hidden="true">
+    <div class="preloader__mark">AXIOM</div>
+    <div class="preloader__bar"><span></span></div>
+    <div class="preloader__percent">0%</div>
+  </div>
+
+  <!-- ============ WEBGL BACKGROUND ============ -->
+  <canvas id="webgl-canvas" aria-hidden="true"></canvas>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- ============ PROGRESS + SECTION INDEX ============ -->
+  <div class="progress-bar"><div class="progress-bar__fill"></div></div>
+  <div class="section-index" aria-hidden="true">Studio</div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav">
+    <a href="#top" class="nav__logo">AXIOM</a>
+    <nav class="nav__menu">
+      <a href="#about">Studio</a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#work">Work</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#contact" class="nav__cta" data-magnetic="0.3">Start a project</a>
+    </nav>
+    <button class="nav__toggle" aria-label="Toggle menu">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" data-section-name="Studio">
+      <div class="hero__inner">
+        <p class="hero__eyebrow">AI SYSTEMS STUDIO — EST. 2021</p>
+        <h1 class="hero__title">WE BUILD INTELLIGENCE THAT BUILDS.</h1>
+        <p class="hero__sub">AXIOM designs, trains and ships autonomous AI systems for the companies rebuilding their industries around them.</p>
+        <div class="hero__cta">
+          <a href="#contact" class="btn btn--primary" data-magnetic="0.35">Start a project</a>
+          <a href="#work" class="btn btn--ghost" data-magnetic="0.35">See our work</a>
+        </div>
+      </div>
+      <div class="scroll-cue">
+        <span class="scroll-cue__line"></span>
+        <span>Scroll</span>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="about canvas-dim" id="about" data-section-name="Studio">
+      <div class="container about__grid">
+        <p class="eyebrow">Studio</p>
+        <h2 class="section-title" data-reveal-text>An AI studio, not an agency.</h2>
+        <div class="about__body">
+          <p data-reveal>Most agencies bolt a chatbot onto what already exists. We start from the model outward — architecture, data pipeline, interface, and the judgment to know when a human should stay in the loop.</p>
+          <p data-reveal data-reveal-delay="0.1">Nineteen engineers. Three research partnerships. One obsession: systems that get smarter the longer they run.</p>
+          <div class="about__stats" data-stagger-group>
+            <div class="about__stat" data-stagger-item>
+              <span class="about__stat-num">2021</span>
+              <span class="about__stat-label">Founded</span>
+            </div>
+            <div class="about__stat" data-stagger-item>
+              <span class="about__stat-num">60+</span>
+              <span class="about__stat-label">Systems shipped</span>
+            </div>
+            <div class="about__stat" data-stagger-item>
+              <span class="about__stat-num">4</span>
+              <span class="about__stat-label">Continents</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ AI SERVICES ============ -->
+    <section class="services canvas-dim" id="services" data-section-name="Services">
+      <div class="container">
+        <p class="eyebrow">Services</p>
+        <h2 class="section-title" data-reveal-text>What we build</h2>
+        <div class="services__grid" data-stagger-group>
+
+          <article class="service-card" data-tilt data-stagger-item>
+            <div class="card-glow"></div>
+            <span class="service-card__icon" data-icon="agent"></span>
+            <h3>Autonomous Agents</h3>
+            <p>Multi-step agents that plan, call tools and recover from failure without a human watching every move.</p>
+          </article>
+
+          <article class="service-card" data-tilt data-stagger-item>
+            <div class="card-glow"></div>
+            <span class="service-card__icon" data-icon="copilot"></span>
+            <h3>Copilots &amp; Interfaces</h3>
+            <p>Embedded assistants that sit inside the software your team already uses, instead of one more tab to check.</p>
+          </article>
+
+          <article class="service-card" data-tilt data-stagger-item>
+            <div class="card-glow"></div>
+            <span class="service-card__icon" data-icon="tune"></span>
+            <h3>Model Fine-Tuning</h3>
+            <p>Domain-tuned models trained on your data, evaluated against your edge cases — not a public leaderboard.</p>
+          </article>
+
+          <article class="service-card" data-tilt data-stagger-item>
+            <div class="card-glow"></div>
+            <span class="service-card__icon" data-icon="data"></span>
+            <h3>Data &amp; Retrieval Infra</h3>
+            <p>Pipelines that turn scattered internal knowledge into something a model can actually reason over.</p>
+          </article>
+
+          <article class="service-card" data-tilt data-stagger-item>
+            <div class="card-glow"></div>
+            <span class="service-card__icon" data-icon="audit"></span>
+            <h3>AI Strategy &amp; Audit</h3>
+            <p>A clear-eyed map of what's worth automating, what isn't, and what it will cost to find out.</p>
+          </article>
+
+          <article class="service-card" data-tilt data-stagger-item>
+            <div class="card-glow"></div>
+            <span class="service-card__icon" data-icon="research"></span>
+            <h3>Applied Research</h3>
+            <p>Custom research sprints for problems too specific for an off-the-shelf model to solve well.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SOLUTIONS (horizontal) ============ -->
+    <section class="solutions canvas-dim" id="solutions" data-section-name="Solutions">
+      <div class="solutions__head container">
+        <p class="eyebrow">Solutions by industry</p>
+        <h2 class="section-title" data-reveal-text>Every sector runs on a different bottleneck</h2>
+      </div>
+      <div class="solutions__rail">
+        <div class="solution-card">
+          <span class="solution-card__index">Finance</span>
+          <h3>Risk models that read footnotes.</h3>
+          <p>Underwriting agents that flag the clause a rushed analyst would miss.</p>
+        </div>
+        <div class="solution-card">
+          <span class="solution-card__index">Healthcare</span>
+          <h3>Clinical copilots that cite their sources.</h3>
+          <p>Decision support that shows its reasoning, not just its conclusion.</p>
+        </div>
+        <div class="solution-card">
+          <span class="solution-card__index">Retail</span>
+          <h3>Inventory agents that negotiate with suppliers.</h3>
+          <p>Reorder logic that adapts to weather, freight costs and shelf life at once.</p>
+        </div>
+        <div class="solution-card">
+          <span class="solution-card__index">Logistics</span>
+          <h3>Routing systems that replan mid-shipment.</h3>
+          <p>Live rerouting when a port closes or a truck breaks down, before dispatch even calls.</p>
+        </div>
+        <div class="solution-card">
+          <span class="solution-card__index">Legal</span>
+          <h3>Contract review at the speed of a first read.</h3>
+          <p>Redlines and precedent lookups drafted in minutes, checked by counsel in seconds more.</p>
+        </div>
+        <div class="solution-card">
+          <span class="solution-card__index">Manufacturing</span>
+          <h3>Predictive maintenance that watches the whole line.</h3>
+          <p>Sensor fusion that catches drift weeks before a part actually fails.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROCESS (pinned) ============ -->
+    <section class="process canvas-dim" id="process" data-section-name="Process">
+      <div class="container process__inner">
+        <p class="eyebrow">Process</p>
+        <h2 class="section-title">Four stages. No black box.</h2>
+        <div class="process__steps">
+          <div class="process__step is-active">
+            <span class="process__num">01</span>
+            <h3>Discover</h3>
+            <p>Two weeks embedded with your team to find where automation actually earns its keep.</p>
+          </div>
+          <div class="process__step">
+            <span class="process__num">02</span>
+            <h3>Design</h3>
+            <p>Architecture and interface built around your real workflow, not a polished demo.</p>
+          </div>
+          <div class="process__step">
+            <span class="process__num">03</span>
+            <h3>Build</h3>
+            <p>Working software in the loop early — no big-bang launch waiting at the end.</p>
+          </div>
+          <div class="process__step">
+            <span class="process__num">04</span>
+            <h3>Operate</h3>
+            <p>We stay on to monitor, retrain and extend the system as your data changes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TECHNOLOGY ============ -->
+    <section class="technology canvas-dim" id="technology" data-section-name="Technology">
+      <div class="container">
+        <p class="eyebrow">Technology</p>
+        <h2 class="section-title" data-reveal-text>Built on the stack that's actually production-grade</h2>
+      </div>
+      <div class="marquee">
+        <div class="marquee__track" data-marquee data-marquee-speed="46">
+          <span>PyTorch</span><span>Claude</span><span>GPT-4</span><span>Kubernetes</span>
+          <span>Ray</span><span>LangGraph</span><span>pgvector</span><span>Temporal</span>
+          <span>Modal</span><span>Triton</span><span>Postgres</span><span>Redis</span>
+        </div>
+      </div>
+      <div class="container technology__specs" data-stagger-group>
+        <div class="spec-card" data-stagger-item>
+          <span class="spec-card__label">P99 agent latency</span>
+          <span class="spec-card__value">840ms</span>
+        </div>
+        <div class="spec-card" data-stagger-item>
+          <span class="spec-card__label">Deployment uptime</span>
+          <span class="spec-card__value">99.97%</span>
+        </div>
+        <div class="spec-card" data-stagger-item>
+          <span class="spec-card__label">Eval coverage before launch</span>
+          <span class="spec-card__value">1,200+ cases</span>
+        </div>
+        <div class="spec-card" data-stagger-item>
+          <span class="spec-card__label">Retraining cycle</span>
+          <span class="spec-card__value">Weekly</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CASE STUDIES (horizontal) ============ -->
+    <section class="case-studies canvas-dim" id="work" data-section-name="Work">
+      <div class="case-studies__head container">
+        <p class="eyebrow">Case studies</p>
+        <h2 class="section-title" data-reveal-text>Systems doing the work right now</h2>
+      </div>
+      <div class="case-studies__rail">
+        <article class="case-card">
+          <span class="case-card__tag">Finance</span>
+          <h3>Meridian Bank</h3>
+          <p>Cut fraud-review time 71% with an agent that reads case files like a senior analyst.</p>
+        </article>
+        <article class="case-card">
+          <span class="case-card__tag">Healthcare</span>
+          <h3>Northwind Health</h3>
+          <p>A clinical copilot now used across 40 hospitals, with every suggestion traceable to a source.</p>
+        </article>
+        <article class="case-card">
+          <span class="case-card__tag">Logistics</span>
+          <h3>Fenwick Logistics</h3>
+          <p>Rerouted 1.2M shipments automatically during a single storm season, with no missed deliveries.</p>
+        </article>
+        <article class="case-card">
+          <span class="case-card__tag">Retail</span>
+          <h3>Arlo Retail</h3>
+          <p>Replaced six reorder spreadsheets with one negotiating agent that talks directly to suppliers.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ WHY CHOOSE US ============ -->
+    <section class="difference canvas-dim" id="difference" data-section-name="Difference">
+      <div class="container difference__grid">
+        <div class="difference__copy">
+          <p class="eyebrow">Why AXIOM</p>
+          <h2 class="section-title" data-reveal-text>Built to earn the second project</h2>
+          <p data-reveal>Most AI vendors are optimizing for the sale. We're optimizing for the system still running, unattended, twelve months later.</p>
+        </div>
+        <ul class="difference__list" data-stagger-group>
+          <li data-stagger-item><span class="check">✓</span>Ships in weeks, not quarters</li>
+          <li data-stagger-item><span class="check">✓</span>Senior engineers only — no offshore handoff</li>
+          <li data-stagger-item><span class="check">✓</span>We tell you when not to use AI</li>
+          <li data-stagger-item><span class="check">✓</span>You own the model weights, not a subscription</li>
+          <li data-stagger-item><span class="check">✓</span>24/7 on-call once a system is live</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ AI STATISTICS ============ -->
+    <section class="stats canvas-dim" id="stats" data-section-name="Numbers">
+      <div class="container stats__grid" data-stagger-group>
+        <div class="stat-block" data-stagger-item>
+          <span class="stat-block__num" data-counter="60" data-suffix="+">0</span>
+          <span class="stat-block__label">Systems in production</span>
+        </div>
+        <div class="stat-block" data-stagger-item>
+          <span class="stat-block__num" data-counter="1400" data-suffix="M">0</span>
+          <span class="stat-block__label">Agent actions run last year</span>
+        </div>
+        <div class="stat-block" data-stagger-item>
+          <span class="stat-block__num" data-counter="71" data-suffix="%">0</span>
+          <span class="stat-block__label">Avg. process time reduction</span>
+        </div>
+        <div class="stat-block" data-stagger-item>
+          <span class="stat-block__num" data-counter="99" data-suffix=".97%">0</span>
+          <span class="stat-block__label">Uptime across deployments</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TESTIMONIALS ============ -->
+    <section class="testimonials canvas-dim" id="voices" data-section-name="Voices">
+      <div class="container testimonials__inner">
+        <p class="eyebrow">Client voices</p>
+        <div class="testimonials__stack">
+          <blockquote class="testimonial-card">
+            <p>&ldquo;AXIOM didn't sell us a chatbot. They rebuilt the decision underneath it.&rdquo;</p>
+            <footer><strong>Dana Whitfield</strong> — COO, Meridian Bank</footer>
+          </blockquote>
+          <blockquote class="testimonial-card">
+            <p>&ldquo;Six weeks from kickoff to something our analysts actually trusted.&rdquo;</p>
+            <footer><strong>Priya Chandran</strong> — Head of Ops, Fenwick Logistics</footer>
+          </blockquote>
+          <blockquote class="testimonial-card">
+            <p>&ldquo;The only vendor that told us where not to use AI.&rdquo;</p>
+            <footer><strong>Marcus Lindqvist</strong> — CTO, Northwind Health</footer>
+          </blockquote>
+          <blockquote class="testimonial-card">
+            <p>&ldquo;Our reorder agent has renegotiated better terms than our old buyers did.&rdquo;</p>
+            <footer><strong>Elena Vasquez</strong> — VP Supply Chain, Arlo Retail</footer>
+          </blockquote>
+        </div>
+        <div class="testimonial-dots">
+          <span class="is-active"></span><span></span><span></span><span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PRICING ============ -->
+    <section class="pricing canvas-dim" id="pricing" data-section-name="Pricing">
+      <div class="container">
+        <p class="eyebrow">Pricing</p>
+        <h2 class="section-title" data-reveal-text>Start small. Stay for the results.</h2>
+        <div class="pricing__grid" data-stagger-group>
+
+          <article class="price-card" data-tilt data-tilt-max="4" data-stagger-item>
+            <div class="card-glow"></div>
+            <h3>Sprint</h3>
+            <p class="price-card__price">$45,000</p>
+            <p class="price-card__desc">A focused six-week build to prove one workflow, end to end.</p>
+            <ul>
+              <li>One scoped use case</li>
+              <li>Working prototype in production</li>
+              <li>Full eval report</li>
+              <li>30 days of support</li>
+            </ul>
+            <a href="#contact" class="btn btn--outline" data-magnetic="0.25">Start a sprint</a>
+          </article>
+
+          <article class="price-card price-card--featured" data-tilt data-tilt-max="4" data-stagger-item>
+            <div class="card-glow"></div>
+            <span class="price-card__badge">Most common</span>
+            <h3>Partner</h3>
+            <p class="price-card__price">Custom</p>
+            <p class="price-card__desc">An embedded team delivering against a rolling quarterly roadmap.</p>
+            <ul>
+              <li>Dedicated pod of engineers</li>
+              <li>Multiple systems, one roadmap</li>
+              <li>Weekly retraining &amp; monitoring</li>
+              <li>Direct line to our research team</li>
+            </ul>
+            <a href="#contact" class="btn btn--primary" data-magnetic="0.25">Talk to us</a>
+          </article>
+
+          <article class="price-card" data-tilt data-tilt-max="4" data-stagger-item>
+            <div class="card-glow"></div>
+            <h3>Enterprise</h3>
+            <p class="price-card__price">Custom</p>
+            <p class="price-card__desc">Multi-system rollout across business units with dedicated research support.</p>
+            <ul>
+              <li>Org-wide architecture review</li>
+              <li>Compliance &amp; security review</li>
+              <li>Custom SLAs</li>
+              <li>On-site training for your team</li>
+            </ul>
+            <a href="#contact" class="btn btn--outline" data-magnetic="0.25">Request a proposal</a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="faq canvas-dim" id="faq" data-section-name="Questions">
+      <div class="container faq__grid">
+        <div class="faq__head">
+          <p class="eyebrow">Questions</p>
+          <h2 class="section-title" data-reveal-text>Before you write in</h2>
+        </div>
+        <div class="faq__list">
+
+          <div class="faq-item is-open">
+            <button class="faq-item__trigger">
+              <span>How long does a first project take?</span>
+              <span class="faq-item__icon"></span>
+            </button>
+            <div class="faq-item__panel">
+              <p>Most first engagements are a six-week Sprint. You'll see working software in the first two weeks, not just a proposal deck.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-item__trigger">
+              <span>Do you work with our existing stack?</span>
+              <span class="faq-item__icon"></span>
+            </button>
+            <div class="faq-item__panel">
+              <p>Yes. We build around what you already run — your data warehouse, your auth, your ticketing system — rather than asking you to migrate to ours.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-item__trigger">
+              <span>Who owns the model once it's built?</span>
+              <span class="faq-item__icon"></span>
+            </button>
+            <div class="faq-item__panel">
+              <p>You do. Weights, fine-tunes and pipelines ship to your infrastructure. There's no subscription tax on your own system.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-item__trigger">
+              <span>What happens if the AI gets something wrong?</span>
+              <span class="faq-item__icon"></span>
+            </button>
+            <div class="faq-item__panel">
+              <p>Every system we ship has a defined confidence threshold below which it escalates to a human. We design the fallback before we design the happy path.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-item__trigger">
+              <span>Do you offer ongoing support?</span>
+              <span class="faq-item__icon"></span>
+            </button>
+            <div class="faq-item__panel">
+              <p>Partner and Enterprise engagements include weekly retraining, monitoring and 24/7 on-call. Sprint clients get 30 days included, extendable at any time.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="contact canvas-dim" id="contact" data-section-name="Contact">
+      <div class="container contact__grid">
+        <div class="contact__copy">
+          <p class="eyebrow">Contact</p>
+          <h2 class="section-title" data-reveal-text>Tell us what's slow.</h2>
+          <p data-reveal>Give us the workflow that eats your best people's time. We'll tell you honestly whether AI is the fix.</p>
+          <div class="contact__details">
+            <a href="mailto:studio@axiom.ai">studio@axiom.ai</a>
+            <span>San Francisco · London · Singapore</span>
+          </div>
+        </div>
+        <form class="contact-form">
+          <div class="contact-form__row">
+            <label>
+              <span>Name</span>
+              <input type="text" name="name" required />
+            </label>
+            <label>
+              <span>Work email</span>
+              <input type="email" name="email" required />
+            </label>
+          </div>
+          <div class="contact-form__row">
+            <label>
+              <span>Company</span>
+              <input type="text" name="company" />
+            </label>
+            <label>
+              <span>Budget range</span>
+              <select name="budget">
+                <option>Under $45k</option>
+                <option>$45k – $150k</option>
+                <option>$150k+</option>
+                <option>Not sure yet</option>
+              </select>
+            </label>
+          </div>
+          <label class="contact-form__full">
+            <span>What's slow?</span>
+            <textarea name="message" rows="4" required></textarea>
+          </label>
+          <button type="submit" class="btn btn--primary" data-magnetic="0.3">
+            <span class="btn__label">Start the conversation</span>
+            <span class="btn__spinner"></span>
+          </button>
+          <p class="contact-form__success">Thanks — we read every message ourselves. Expect a reply within one business day.</p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <span class="footer__logo">AXIOM</span>
+        <p>We build intelligence that builds.</p>
+      </div>
+      <div class="footer__col">
+        <span class="footer__heading">Studio</span>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#work">Work</a>
+      </div>
+      <div class="footer__col">
+        <span class="footer__heading">Company</span>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer__col">
+        <span class="footer__heading">Elsewhere</span>
+        <a href="#">LinkedIn</a>
+        <a href="#">X</a>
+        <a href="#">GitHub</a>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <span>© 2026 AXIOM Systems Studio. All rights reserved.</span>
+      <span>Designed &amp; built as a living system.</span>
+    </div>
+  </footer>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
